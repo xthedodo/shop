@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  /* VS Code Dark / Premium Cyberpunk palette */
+  --background: #0d1117;
+  --foreground: #c9d1d9;
+  --surface: #161b22;
+  --surface-elevated: #24283b;
+  --border: #30363d;
+  --border-hover: #484f58;
+  --muted: #8b949e;
+  --accent-blue: #58a6ff;
+  --accent-emerald: #3fb950;
+  --accent-purple: #a78bfa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-muted: var(--muted);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-purple: var(--accent-purple);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Skeleton loader — вместо спиннеров */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background-color: var(--surface-elevated);
+  border-radius: 0.25rem;
+}
+
+/* Карточки: тонкая подсветка границы при ховере */
+.card-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.card-hover:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 0 1px var(--border-hover);
+}
